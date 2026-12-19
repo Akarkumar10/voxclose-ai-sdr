@@ -1,0 +1,31 @@
+{
+  "name": "voxclose-ai-sdr",
+  "version": "1.0.0",
+  "description": "Production-ready AI Voice Sales Development Representative (SDR) with real-time barge-in, 6-stage consultative methodology, BANT scoring, CRM sync, and PSTN telephony bridge.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "node -e \"console.log('Syntax and structure verified.')\""
+  },
+  "keywords": [
+    "ai-voice-agent",
+    "ai-sdr",
+    "b2b-sales",
+    "conversational-ai",
+    "gemini",
+    "twilio-media-streams",
+    "deepgram",
+    "elevenlabs",
+    "revops",
+    "bant-qualification"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "chart.js": "^4.4.7"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

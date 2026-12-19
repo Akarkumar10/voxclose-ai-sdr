@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoxClose AI SDR | Intelligent Voice Sales Command Center</title>
+  <meta name="description" content="Production-ready AI Voice Sales Development Representative with real-time barge-in, 6-stage consultative methodology, BANT qualification, CRM sync, and analytics." />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar">
+      <div class="brand-cluster">
+        <div class="brand-logo" aria-hidden="true">VC</div>
+        <div>
+          <h1 class="brand-title">VoxClose AI SDR</h1>
+          <p class="brand-subtitle">Consultative Voice Sales Engine &amp; RevOps Command Center</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Main workspace views">
+        <button class="nav-btn active" data-tab="studio" role="tab" aria-selected="true">Live Call Studio</button>
+        <button class="nav-btn" data-tab="crm" role="tab" aria-selected="false">CRM Pipeline</button>
+        <button class="nav-btn" data-tab="knowledge" role="tab" aria-selected="false">Knowledge Base</button>
+        <button class="nav-btn" data-tab="meetings" role="tab" aria-selected="false">Meetings</button>
+        <button class="nav-btn" data-tab="dashboard" role="tab" aria-selected="false">Analytics</button>
+      </nav>
+
+      <div class="header-actions">
+        <span id="runtime-badge" class="status-pill status-sandbox" title="Active execution mode">Sandbox Mode</span>
+        <button id="open-settings-btn" class="btn btn-secondary btn-sm">Engine Settings</button>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="workspace">
+      <section id="view-studio" class="view-panel active"></section>
+      <section id="view-crm" class="view-panel"></section>
+      <section id="view-knowledge" class="view-panel"></section>
+      <section id="view-meetings" class="view-panel"></section>
+      <section id="view-dashboard" class="view-panel"></section>
+    </main>
+  </div>
+
+  <!-- Settings Modal (Server Proxy / BYOK / Sandbox + Webhook Config) -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settings-title">Voice Engine &amp; Integrations</h2>
+        <button id="close-settings-btn" class="icon-btn" aria-label="Close settings">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="setting-mode">Execution Mode</label>
+          <select id="setting-mode" class="input">
+            <option value="sandbox">Zero-Cost Sandbox Simulator (Works Instantly Offline)</option>
+            <option value="proxy">Production Serverless Proxy (/api/chat)</option>
+            <option value="byok">Bring Your Own Gemini Key (Session-Only, Client Direct)</option>
+          </select>
+          <p class="help-text">Sandbox mode lets LinkedIn visitors test full voice calls, barge-in, BANT scoring, and CRM capture with $0 API usage.</p>
+        </div>
+
+        <div id="byok-fields" class="form-group hidden">
+          <label for="setting-gemini-key">Gemini API Key (Stored in sessionStorage only)</label>
+          <input id="setting-gemini-key" type="password" class="input" placeholder="AIza..." autocomplete="off" />
+          <label for="setting-gemini-model" style="margin-top: 10px;">Gemini Model</label>
+          <input id="setting-gemini-model" type="text" class="input" value="gemini-2.5-flash" />
+        </div>
+
+        <div class="form-group">
+          <label for="setting-webhook">Optional CRM Webhook URL (HubSpot / Make / n8n / Zapier)</label>
+          <input id="setting-webhook" type="url" class="input" placeholder="https://hooks.zapier.com/..." />
+        </div>
+
+        <div class="form-group">
+          <label for="setting-voice-rate">Voice Speed (<span id="voice-rate-label">1.05x</span>)</label>
+          <input id="setting-voice-rate" type="range" min="0.85" max="1.25" step="0.05" value="1.05" />
+        </div>
+
+        <div class="compliance-box">
+          <strong>Security &amp; Privacy Guarantee:</strong> In Proxy mode, your Gemini key stays strictly on the server. In BYOK mode, keys remain in browser sessionStorage and clear when the tab closes. Verbatim call transcripts are locked and stored separately from AI extractions.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="test-health-btn" class="btn btn-secondary">Check Server Proxy</button>
+        <button id="save-settings-btn" class="btn btn-primary">Save Configuration</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
